@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <link rel="stylesheet" href="css\bara_navigatie.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEMA WORLD</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f0f0f0;
+        }
+        .containerr {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .input-section {
+            margin-bottom: 20px;
+        }
+        .input-section label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .input-section input, .input-section select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .seats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .seat {
+            width: 30px;
+            height: 30px;
+            background: #ddd;
+            margin: 5px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .seat.selected {
+            background: #f90;
+        }
+        .seat.unavailable {
+            background: #666;
+            cursor: not-allowed;
+        }
+        .aisle {
+            width: 100%;
+            height: 20px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+            background-color: black;
+            color: white;
+        }
+        button:hover {
+            background-color: #f90;
+        }
+        #selectedSeatDisplay {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+		<h1 style="color: #FF8C00; font-family: 'Times New Roman', Times, serif;"><a href="http://info.tm.edu.ro:8088/~rmaurea/radu/pagina1.html" style="text-decoration: none; color: inherit;">CINEMA WORLD</a></h1>
+	</div>
+	<div class="bara_navigatie">
+		<ul>
+			<li><a href="http://info.tm.edu.ro:8088/~rmaurea/radu/trailer.html" style="text-decoration: none; color:  inherit;">In curand</a></li>
+			<li><a href="http://info.tm.edu.ro:8088/~rmaurea/radu/rezervare.html" style="text-decoration: none; color:  inherit;">Rezervare</a></li>
+			<li><a href="http://info.tm.edu.ro:8088/~rmaurea/radu/oferte.html" style="text-decoration: none; color: inherit;">Oferte</a></li>
+			<li><a href="http://info.tm.edu.ro:8088/~rmaurea/radu/locatie.html" style="text-decoration: none; color: inherit;">Locatie</a></li>
+			<li>
+				<div class="dropdown">
+					<button class="dropbtn">Categorii</button>
+					<div class="dropdown-content">
+					  <a href="http://info.tm.edu.ro:8088/~rmaurea/radu/animatii.html">Animatii</a>
+					  <a href="http://info.tm.edu.ro:8088/~rmaurea/radu/actiune.html">Actiune</a>
+					  <a href="http://info.tm.edu.ro:8088/~rmaurea/radu/horror.html">Horror</a>
+					  <a href="http://info.tm.edu.ro:8088/~rmaurea/radu/dragoste.html">Dragoste</a>
+					</div>
+				</div>
+			</li>
+				
+		</ul>
+	</div>
+<div class="containerr">
+    <form id="reservationForm" method="post" action="php/rezervare.php">
+
+    <h2>Rezervare loc pentru "Numele Filmului"</h2>
+    <div class="input-section">
+        <label for="Nume">Numele tău:</label>
+        <input type="text" id="Nume" name="Nume" placeholder="Introduceți numele dvs.">
+    </div>
+
+    <div class="input-section">
+        <label for="Film">Alegeți un film:</label>
+        <select id="Film" name="Film">
+            <option value="Coco">Coco</option>
+            <option value="The Godfather">The Godfather</option>
+            <option value="Frozen">Frozen</option>
+            <option value="Oppenheimer">Oppenheimer</option>
+            <option value="Five Nights At Freddys">Five Nights At Freddys</option>
+            <option value="Catch Me If You Can">Catch Me If You Can</option>
+        </select>
+    </div>
+
+    <div class="seats">
+        <!-- Locurile vor fi generate aici -->
+    </div>
+
+    <div id="selectedSeatDisplay"></div>
+        <input type="hidden" id="Loc" name="Loc">
+        <button type="submit">Rezervă</button>
+    </form>
+</div>
+
+<script>
+        const seatsContainer = document.querySelector('.seats');
+        const nameInput = document.getElementById('Nume');
+        const movieSelect = document.getElementById('Film');
+        const selectedSeatDisplay = document.getElementById('selectedSeatDisplay');
+        let selectedSeat = null;
+
+        // Function to generate seats
+        function generateSection(rows, cols) {
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < cols; col++) {
+                    const seatId = `R${row + 1}S${col + 1}`;
+                    const seat = document.createElement('div');
+                    seat.classList.add('seat');
+                    seat.dataset.seatId = seatId;
+                    seat.addEventListener('click', () => selectSeat(seat));
+                    seatsContainer.appendChild(seat);
+                }
+            }
+        }
+
+        // Function to select a seat
+        function selectSeat(seat) {
+            if (selectedSeat !== null) {
+                selectedSeat.classList.remove('selected');
+            }
+            seat.classList.add('selected');
+            selectedSeat = seat;
+            updateSelectedSeatDisplay();
+            
+            // Update the hidden input field with the selected seat ID
+            document.getElementById('Loc').value = seat.dataset.seatId;
+        }
+
+        // Function to update the display of the selected seat
+        function updateSelectedSeatDisplay() {
+            if (selectedSeat !== null) {
+                selectedSeatDisplay.textContent = `Locul selectat: ${selectedSeat.dataset.seatId}`;
+            } else {
+                selectedSeatDisplay.textContent = '';
+            }
+        }
+
+        // Generate seats (adjust rows and cols as needed)
+        generateSection(10, 8);
+    </script>
+</body>
+</html>

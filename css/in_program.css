@@ -1,0 +1,49 @@
+ /* culoarea fundalului */
+ .calendar{
+    background-color: #e6e6e6;
+ }
+ /* aranjarea listei */
+ .calendar ul li{
+    display: inline;
+    color: black;
+    font-weight: bold;
+      font-size: 1.4rem;
+    padding-right: 1rem;
+    padding-top: 0;
+ }
+/* schimbarea culorii la hover */
+ .calendar li:hover{
+   color: #FF8C00;
+ }
+ /* culoarea fundalului pentru zile */
+ .luni{
+    background-color: #f2f2f2;
+ }
+ html{
+    scroll-behavior: smooth;
+ }
+ /* textul de langa imgini*/
+ .zile ul li{
+    display: inline;
+    color: black;
+    background-color: #FF8C00;
+    font-weight: bold;
+      font-size: 1.4rem;
+    margin-right: 1rem;
+    padding-left:0.3rem;
+    padding-right: 0.3rem;
+    padding-top:0;
+ }
+/*linia neagra dintre zile*/
+ hr{
+   display: block;
+   height: 1px;
+   border: 0;
+   border-top: 1px solid #ccc;
+   margin: 1em 0;
+   padding: 0;
+ }
+
+
+  
+  

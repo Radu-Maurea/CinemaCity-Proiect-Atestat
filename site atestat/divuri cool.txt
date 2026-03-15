@@ -1,0 +1,44 @@
+<div class="calendar">
+		<h2 style="padding-top: 3rem; padding-left: 8rem; font-size: 2rem;">IN PROGEAM ACUM</h2>
+	
+		<ul>
+			<li style="padding-left: 8.3rem;"><a href="#luni" style="text-decoration: none; color:  inherit;">Luni</a></li>
+			<li><a href="#luni" style="text-decoration: none; color:  inherit;">Marti</a></li>
+			<li>Miercuri</li>
+			<li>Joi</li>
+			<li>Vineri</li>
+			<li>Sambata</li>
+			<li>Duminica</li>
+		</ul>	
+	</div>
+
+	<section class="luni" id="luni">
+		<img src="http://info.tm.edu.ro:8088/~rmaurea/radu/site%20atestat/imagini/oppen_vertical.jpeg" style="float: left; width: 10rem; height:  13rem; padding-left:7rem ; background-color: #f2f2f2;">
+		<br><br>
+		<a style="font-weight: bold; padding-left: 1.5rem;">2D &nbsp; &nbsp; 3D &nbsp; &nbsp; 4DX</a>
+		<br>
+		<div class="zile">
+			<ul>
+				<li style="margin: 1.4rem;">13.20</li>
+				<li>15.30</li>
+				<li>17.40</li>
+			</ul>
+		</div>
+
+		<br><br><br><br><br><br>
+		<img src="http://info.tm.edu.ro:8088/~rmaurea/radu/site%20atestat/imagini/FNAF_orizontal.png" style="float: left; width: 10rem; height:  13rem; padding-left:7rem ; background-color: #f2f2f2;">
+		<br><br>
+		<a style="font-weight: bold; padding-left: 1.5rem;">2D &nbsp; &nbsp; 3D &nbsp; &nbsp; 4DX</a>
+		<br>
+		<div class="zile">
+			<ul>
+				<li style="margin: 1.4rem;">18.00</li>
+				<li>19.30</li>
+				<li>21.30</li>
+			</ul>
+		</div>
+	</section>
+	<br><br><br><br><br><br><br><br>
+	<section class="luni" id="marti">
+		<a>Ana</a>
+	</section>

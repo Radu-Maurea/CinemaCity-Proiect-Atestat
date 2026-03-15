@@ -1,0 +1,87 @@
+.header {
+    background-color: black;
+    font-size: 1.6rem;
+    padding: 20px;
+    font-weight: bold;
+    text-align: center;
+    font-family: "Times New Roman";
+}
+body{
+   margin: 0px;
+   background-color: #f2f2f2;
+}
+
+.bara_navigatie{
+   background-color:#FF8C00;
+   text-align: center;
+   display: flex; 
+   justify-content: center;
+}
+.bara_navigatie ul li{
+   display: inline;
+   border-style: none solid none solid;
+   color: black;
+   font-weight: bold;
+   margin-right: 0.5cm;
+   padding: 16px;
+   font-size: 1.5rem;
+}
+.bara_navigatie li:hover{
+   background-color: black;
+   border-bottom: 0px solid #1a0900;
+   color: #FF8C00;
+
+}
+
+/* Buttonul Dopdown */
+.dropbtn {
+     background-color: #FF8C00;
+     color: black;
+   font-weight: bold;
+     padding: 16px;
+     font-size: 1.5rem;
+     border: none;
+}
+
+/* Pozitia continutului */
+.dropdown {
+     position: relative;
+     display: inline-block;
+}
+
+/* continutul */
+.dropdown-content {
+     display: none;
+     position: absolute;
+     background-color: #f1f1f1;
+     left: 0;
+   width: 100%;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+/* Linkuril din continut */
+.dropdown-content a {
+     color: black;
+     padding: 12px 16px;
+     text-decoration: none;
+   text-align: center;
+     display: block;
+}
+
+/* Schimbarea culorii */
+.dropdown-content a:hover {
+   background-color: #ddd;
+}
+
+/* Aparitia meniului */
+.dropdown:hover .dropdown-content {
+   display: block;
+}
+
+/* Culoarea la plutire */
+.dropdown:hover .dropbtn {
+   background-color:black;
+   color: #FF8C00;
+}
+
